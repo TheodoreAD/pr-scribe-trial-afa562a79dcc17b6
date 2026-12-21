@@ -1,0 +1,19 @@
+name: guard
+on:
+  pull_request:
+    branches: [herdr/main]
+permissions: {}
+jobs:
+  guard:
+    name: only a release or a hotfix goes to main
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the branch name
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            release/*|hotfix/*) echo "ok: $HEAD_REF" ;;
+            *) echo "A pull request into the release branch must come from release/* or hotfix/*, not $HEAD_REF"; exit 1 ;;
+          esac
