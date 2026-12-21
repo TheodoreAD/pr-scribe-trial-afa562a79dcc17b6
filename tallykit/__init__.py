@@ -2,7 +2,7 @@
 
 import re
 
-__all__ = ["count_words", "top_words"]
+__all__ = ["count_words", "longest_word", "top_words"]
 
 
 def count_words(text):
@@ -16,3 +16,9 @@ def top_words(text, n=3):
     for word in re.findall(r"[A-Za-z']+", text.lower()):
         counts[word] = counts.get(word, 0) + 1
     return sorted(counts, key=lambda w: (-counts[w], w))[:n]
+
+
+def longest_word(text):
+    """The longest word in `text`; the first one wins a tie."""
+    words = re.findall(r"[A-Za-z']+", text)
+    return max(words, key=len) if words else ""
