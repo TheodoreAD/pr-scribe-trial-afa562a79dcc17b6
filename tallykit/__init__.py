@@ -21,4 +21,4 @@ def top_words(text, n=3):
 def longest_word(text):
     """The longest word in `text`; the first one wins a tie."""
     words = re.findall(r"[A-Za-z']+", text)
-    return sorted(words, key=len)[0] if words else ""
+    return max(words, key=len) if words else ""
